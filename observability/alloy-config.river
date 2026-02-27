@@ -1,0 +1,30 @@
+// Grafana Alloy Configuration for ShopMicro
+
+// Scrape backend metrics
+prometheus.scrape "backend" {
+  targets = [{"__address__" = "backend:8080"}]
+  forward_to = [prometheus.remote_write.default.receiver]
+  metrics_path = "/metrics"
+  scrape_interval = "15s"
+}
+
+// Scrape ml-service metrics
+prometheus.scrape "ml_service" {
+  targets = [{"__address__" = "ml-service:5000"}]
+  forward_to = [prometheus.remote_write.default.receiver]
+  metrics_path = "/metrics"
+  scrape_interval = "15s"
+}
+
+// Remote write to Prometheus
+prometheus.remote_write "default" {
+  endpoint {
+    url = "http://prometheus:9090/api/v1/write"
+  }
+}
+
+// Logging configuration
+logging {
+  level = "info"
+  format = "json"
+}

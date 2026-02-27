@@ -1,0 +1,27 @@
+alerts:
+  - alert: HighErrorRate
+    expr: rate(http_requests_total{status="500"}[5m]) > 0.05
+    for: 5m
+    labels:
+      severity: critical
+    annotations:
+      summary: "High error rate detected"
+      description: "More than 5% of requests are failing with status 500 over the last 5 minutes."
+
+  - alert: HighLatency
+    expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.5
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High latency detected"
+      description: "95th percentile of request latency is above 0.5 seconds over the last 5 minutes."
+
+  - alert: ServiceDown
+    expr: up{job="backend"} == 0
+    for: 5m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Backend service is down"
+      description: "The backend service is not responding for more than 5 minutes."

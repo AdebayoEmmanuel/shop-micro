@@ -1,0 +1,42 @@
+NAME                              READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+pod/backend-76f4fdfddd-75vd8      1/1     Running   0          19h   10.244.0.90   minikube   <none>           <none>
+pod/frontend-77777b764f-tlbjk     1/1     Running   0          19h   10.244.0.95   minikube   <none>           <none>
+pod/ml-service-5dcfb6fc8c-wtstb   1/1     Running   0          19h   10.244.0.87   minikube   <none>           <none>
+pod/postgres-7fb9b44b44-d2g9l     1/1     Running   0          19h   10.244.0.83   minikube   <none>           <none>
+pod/redis-6c6fcd64b8-v9g9x        1/1     Running   0          19h   10.244.0.84   minikube   <none>           <none>
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/backend      ClusterIP   10.106.122.85   <none>        8080/TCP   19h   app=backend
+service/frontend     ClusterIP   10.107.103.30   <none>        3000/TCP   19h   app=frontend
+service/ml-service   ClusterIP   10.102.126.87   <none>        5000/TCP   19h   app=ml-service
+service/postgres     ClusterIP   10.102.153.64   <none>        5432/TCP   19h   app=postgres
+service/redis        ClusterIP   10.106.18.51    <none>        6379/TCP   19h   app=redis
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                         SELECTOR
+deployment.apps/backend      1/1     1            1           19h   backend      shop-micro-backend:latest      app=backend
+deployment.apps/frontend     1/1     1            1           19h   frontend     shop-micro-frontend:v3         app=frontend
+deployment.apps/ml-service   1/1     1            1           19h   ml-service   shop-micro-ml-service:latest   app=ml-service
+deployment.apps/postgres     1/1     1            1           19h   postgres     postgres:16                    app=postgres
+deployment.apps/redis        1/1     1            1           19h   redis        redis:7-alpine                 app=redis
+
+NAME                                    DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                         SELECTOR
+replicaset.apps/backend-76f4fdfddd      1         1         1       19h   backend      shop-micro-backend:latest      app=backend,pod-template-hash=76f4fdfddd
+replicaset.apps/backend-79d8dc5f84      0         0         0       19h   backend      shop-micro-backend:latest      app=backend,pod-template-hash=79d8dc5f84
+replicaset.apps/frontend-55f9c67bb      0         0         0       19h   frontend     shop-micro-frontend:v2         app=frontend,pod-template-hash=55f9c67bb
+replicaset.apps/frontend-77777b764f     1         1         1       19h   frontend     shop-micro-frontend:v3         app=frontend,pod-template-hash=77777b764f
+replicaset.apps/frontend-7c79b77f45     0         0         0       19h   frontend     shop-micro-frontend:latest     app=frontend,pod-template-hash=7c79b77f45
+replicaset.apps/frontend-7f5ccbfbbb     0         0         0       19h   frontend     shop-micro-frontend:latest     app=frontend,pod-template-hash=7f5ccbfbbb
+replicaset.apps/ml-service-5dcfb6fc8c   1         1         1       19h   ml-service   shop-micro-ml-service:latest   app=ml-service,pod-template-hash=5dcfb6fc8c
+replicaset.apps/postgres-7fb9b44b44     1         1         1       19h   postgres     postgres:16                    app=postgres,pod-template-hash=7fb9b44b44
+replicaset.apps/redis-6c6fcd64b8        1         1         1       19h   redis        redis:7-alpine                 app=redis,pod-template-hash=6c6fcd64b8
+
+NAME                                                 REFERENCE               TARGETS                        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/backend-hpa      Deployment/backend      cpu: 1%/50%, memory: 23%/50%   1         10        1          19h
+horizontalpodautoscaler.autoscaling/frontend-hpa     Deployment/frontend     cpu: 0%/50%, memory: 8%/50%    1         5         1          19h
+horizontalpodautoscaler.autoscaling/ml-service-hpa   Deployment/ml-service   cpu: 1%/50%, memory: 17%/50%   1         5         1          19h
+
+NAME                                          CLASS   HOSTS             ADDRESS        PORTS   AGE
+ingress.networking.k8s.io/shopmicro-ingress   nginx   shopmicro.local   192.168.49.2   80      19h
+
+NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/postgres-pvc   Bound    pvc-ae8eb359-70c2-4b8e-98ab-69966227ebc9   1Gi        RWO            standard       <unset>                 19h   Filesystem

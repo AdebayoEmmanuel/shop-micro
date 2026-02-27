@@ -1,0 +1,58 @@
+- hosts: all
+  become: true
+  tasks:
+    - name: Update apt packages
+      apt:
+        update_cache: yes
+        upgrade: dist
+
+    - name: Install common packages
+      apt:
+        name:
+          - curl
+          - git
+          - vim
+          - htop
+        state: present
+
+    - name: Install Docker
+      apt:
+        name: docker.io
+        state: present
+
+    - name: Ensure Docker service is running
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Install Kubernetes tools
+      apt:
+        name:
+          - kubectl
+          - kubelet
+          - kubeadm
+        state: present
+
+    - name: Ensure kubelet service is running
+      service:
+        name: kubelet
+        state: started
+        enabled: yes
+
+    - name: Install Python and pip
+      apt:
+        name:
+          - python3
+          - python3-pip
+        state: present
+
+    - name: Install Ansible
+      pip:
+        name: ansible
+        state: present
+
+    - name: Clean up
+      apt:
+        autoclean: yes
+        autoremove: yes

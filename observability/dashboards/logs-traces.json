@@ -1,0 +1,66 @@
+{
+  "title": "Logs and Traces Dashboard",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Request Latency",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "95th Percentile"
+        }
+      ],
+      "xaxis": {
+        "mode": "time"
+      },
+      "yaxes": [
+        {
+          "format": "seconds",
+          "label": "Latency",
+          "min": 0
+        },
+        {
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Error Logs",
+      "targets": [
+        {
+          "expr": "rate(log_errors_total[5m])",
+          "legendFormat": "Error Count"
+        }
+      ],
+      "columns": [
+        {
+          "text": "Timestamp",
+          "value": "timestamp"
+        },
+        {
+          "text": "Service",
+          "value": "service"
+        },
+        {
+          "text": "Error Message",
+          "value": "error_message"
+        }
+      ]
+    },
+    {
+      "type": "logs",
+      "title": "Application Logs",
+      "targets": [
+        {
+          "expr": "log_streams{app=\"shopmicro\"}",
+          "legendFormat": "{{.stream}}"
+        }
+      ]
+    }
+  ],
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Platform Overview",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "CPU Usage",
+      "targets": [
+        {
+          "expr": "sum(rate(container_cpu_usage_seconds_total{container_name!=\"POD\"}[5m])) by (namespace)",
+          "legendFormat": "{{namespace}}"
+        }
+      ],
+      "xaxis": {
+        "mode": "time"
+      },
+      "yaxis": {
+        "format": "percent",
+        "min": 0,
+        "max": 1
+      }
+    },
+    {
+      "type": "graph",
+      "title": "Memory Usage",
+      "targets": [
+        {
+          "expr": "sum(container_memory_usage_bytes{container_name!=\"POD\"}) by (namespace)",
+          "legendFormat": "{{namespace}}"
+        }
+      ],
+      "xaxis": {
+        "mode": "time"
+      },
+      "yaxis": {
+        "format": "bytes",
+        "min": 0
+      }
+    },
+    {
+      "type": "table",
+      "title": "Service Health",
+      "targets": [
+        {
+          "expr": "up{job=\"kubernetes\"}",
+          "legendFormat": "{{instance}}"
+        }
+      ],
+      "columns": [
+        {
+          "text": "Service",
+          "value": "instance"
+        },
+        {
+          "text": "Status",
+          "value": "up"
+        }
+      ]
+    }
+  ]
+}

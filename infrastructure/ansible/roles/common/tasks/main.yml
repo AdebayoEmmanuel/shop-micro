@@ -1,0 +1,53 @@
+- name: Install common packages
+  apt:
+    name:
+      - git
+      - curl
+      - vim
+      - htop
+    state: present
+
+- name: Ensure Docker is installed
+  include_role:
+    name: docker
+
+- name: Ensure Kubernetes tools are installed
+  include_role:
+    name: k8s-tools
+
+- name: Set up environment variables
+  lineinfile:
+    path: /etc/environment
+    line: "{{ item }}"
+    state: present
+  loop:
+    - DB_HOST=postgres
+    - DB_USER=postgres
+    - DB_PASSWORD=postgres
+    - DB_NAME=shopmicro
+    - REDIS_URL=redis://redis:6379
+
+- name: Create necessary directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - /var/log/shopmicro
+    - /etc/shopmicro
+
+- name: Clean up old log files
+  file:
+    path: /var/log/shopmicro
+    state: absent
+    recurse: yes
+
+- name: Ensure the system is updated
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: Reboot the system if required
+  reboot:
+    msg: "Rebooting after updates"
+    when: ansible_facts['reboot_required'] | bool

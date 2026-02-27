@@ -1,0 +1,28 @@
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/backend-796c846d77-pd25d      1/1     Running   0          103s
+pod/frontend-6c4699b9b9-lt2lg     1/1     Running   0          103s
+pod/ml-service-69cfd884d6-hhk4w   1/1     Running   0          103s
+pod/postgres-6fd4c96d5-7nxwm      1/1     Running   0          103s
+pod/redis-6c6fcd64b8-5cj4c        1/1     Running   0          103s
+
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/backend            ClusterIP   10.43.145.119   <none>        8080/TCP         103s
+service/backend-nodeport   NodePort    10.43.113.220   <none>        8080:30081/TCP   103s
+service/frontend           NodePort    10.43.111.202   <none>        3000:30080/TCP   103s
+service/ml-service         ClusterIP   10.43.4.184     <none>        5000/TCP         103s
+service/postgres           ClusterIP   10.43.73.53     <none>        5432/TCP         103s
+service/redis              ClusterIP   10.43.189.42    <none>        6379/TCP         103s
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend      1/1     1            1           103s
+deployment.apps/frontend     1/1     1            1           103s
+deployment.apps/ml-service   1/1     1            1           103s
+deployment.apps/postgres     1/1     1            1           103s
+deployment.apps/redis        1/1     1            1           103s
+
+NAME                                    DESIRED   CURRENT   READY   AGE
+replicaset.apps/backend-796c846d77      1         1         1       103s
+replicaset.apps/frontend-6c4699b9b9     1         1         1       103s
+replicaset.apps/ml-service-69cfd884d6   1         1         1       103s
+replicaset.apps/postgres-6fd4c96d5      1         1         1       103s
+replicaset.apps/redis-6c6fcd64b8        1         1         1       103s

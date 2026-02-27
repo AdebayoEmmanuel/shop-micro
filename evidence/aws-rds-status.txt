@@ -1,0 +1,9 @@
+-----------------------------------------------------------------------
+|                         DescribeDBInstances                         |
++----------+----------------------------------------------------------+
+|  Class   |  db.t3.micro                                             |
+|  Endpoint|  shopmicro-db.cfuq6maog65l.us-west-2.rds.amazonaws.com   |
+|  Engine  |  postgres                                                |
+|  Status  |  available                                               |
+|  Storage |  20                                                      |
++----------+----------------------------------------------------------+

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shopmicro-config
+  namespace: shopmicro
+data:
+  DB_HOST: "postgres"
+  DB_NAME: "shopmicro"
+  REDIS_URL: "redis://redis:6379"
+  API_BASE: "http://backend:8080"
+  ML_BASE: "http://ml-service:5000"

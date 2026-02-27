@@ -1,0 +1,39 @@
+- name: Install kubectl
+  apt:
+    name: kubectl
+    state: present
+
+- name: Install helm
+  apt:
+    name: helm
+    state: present
+
+- name: Install kustomize
+  get_url:
+    url: https://github.com/kubernetes-sigs/kustomize/releases/latest/download/kustomize_{{ ansible_os_family | lower }}_amd64
+    dest: /usr/local/bin/kustomize
+    mode: '0755'
+
+- name: Verify kubectl installation
+  command: kubectl version --client
+  register: kubectl_version
+
+- name: Display kubectl version
+  debug:
+    var: kubectl_version.stdout
+
+- name: Verify helm installation
+  command: helm version --client
+  register: helm_version
+
+- name: Display helm version
+  debug:
+    var: helm_version.stdout
+
+- name: Verify kustomize installation
+  command: kustomize version
+  register: kustomize_version
+
+- name: Display kustomize version
+  debug:
+    var: kustomize_version.stdout
